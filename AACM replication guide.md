@@ -314,7 +314,3 @@ def lag_adjusted_real_curve(nom_par, tips_par, eps=np.arange(23, 121), L=3, omeg
 - **Liquidity factor unchanged:** it does not use this tab.
 - **Departs from the paper by design:** validate Step 1 first, then treat Step 2 as a documented adjustment.
 - **Short end:** the GSW TIPS curve is least reliable at short maturities; treat 2–3y with more caution than 5–10y.
-
-### Is the Step 2 IRP exact?
-
-It removes the main known bias in using TIPS yields as real yields, so it is better than Step 1, but not exact. What remains: $\omega$ if set to zero or estimated outside the model, the liquidity proxy, the TIPS deflation floor and CPI seasonality (modelled by neither AACM nor GH), and the usual imprecision of the IRP level in any term structure model (about 15bp in the round-trip test).
